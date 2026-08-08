@@ -1,0 +1,24 @@
+<svg width="880" height="260" viewBox="0 0 880 260" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>AWS IAM Terraform Module Architecture</title>
+  <desc>A reusable Terraform module for least-privilege Lambda IAM roles, composed of three resources - the role, the policy built from explicit caller-provided actions and resources, and the attachment linking them - with an optional permissions boundary capping the maximum possible access.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#444441" stroke-width="1.5"/></marker></defs>
+  <rect width="880" height="260" fill="#FFFFFF"/>
+  <g><rect x="20" y="20" width="200" height="50" rx="8" fill="#FAEEDA" stroke="#854F0B"/>
+  <text x="120" y="42" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#412402">Caller Variables</text>
+  <text x="120" y="58" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#854F0B">allowed_actions, resource_arns</text></g>
+  <line x1="120" y1="70" x2="120" y2="105" stroke="#444441" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <g><rect x="20" y="110" width="200" height="45" rx="8" fill="#E1F5EE" stroke="#0F6E56"/>
+  <text x="120" y="132" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#04342C">Resource 1: aws_iam_role</text>
+  <text x="120" y="145" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#0F6E56">trust policy: lambda.amazonaws.com</text></g>
+  <line x1="220" y1="132" x2="275" y2="132" stroke="#444441" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <g><rect x="280" y="110" width="200" height="45" rx="8" fill="#EEEDFE" stroke="#534AB7"/>
+  <text x="380" y="132" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#26215C">Resource 2: aws_iam_policy</text>
+  <text x="380" y="145" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#534AB7">explicit permissions only</text></g>
+  <line x1="480" y1="132" x2="535" y2="132" stroke="#444441" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <g><rect x="540" y="110" width="220" height="45" rx="8" fill="#FBEAF0" stroke="#993556"/>
+  <text x="650" y="132" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#4B1528">Resource 3: policy attachment</text>
+  <text x="650" y="145" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#993556">the glue</text></g>
+  <g><rect x="140" y="185" width="500" height="55" rx="8" fill="#F1EFE8" stroke="#888780" stroke-dasharray="4 3"/>
+  <text x="390" y="207" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#2C2C2A">Permission Boundary (separate, optional) caps the MAXIMUM</text>
+  <text x="390" y="223" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#2C2C2A">possible access regardless of what the role's own policy grants</text></g>
+</svg>
